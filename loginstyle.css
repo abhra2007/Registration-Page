@@ -1,0 +1,1096 @@
+/* ==========================================
+   EVENTX LOGIN PAGE
+   PART 1 - GLOBAL STYLES & LAYOUT
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    background:
+    radial-gradient(circle at top left,#182848 0%,transparent 40%),
+    radial-gradient(circle at bottom right,#4b0082 0%,transparent 45%),
+    #090b13;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+}
+
+
+/*==========================
+Animated Background
+==========================*/
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-10;
+}
+
+.circle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(60px);
+
+    animation:float 12s ease-in-out infinite;
+}
+
+.c1{
+
+    width:450px;
+    height:450px;
+
+    background:#0066ff;
+
+    left:-120px;
+    top:-120px;
+
+    opacity:.28;
+}
+
+.c2{
+
+    width:380px;
+    height:380px;
+
+    background:#7b2cff;
+
+    right:-100px;
+    bottom:-120px;
+
+    opacity:.22;
+
+    animation-delay:3s;
+}
+
+@keyframes float{
+
+0%{
+
+transform:
+translateY(0px)
+translateX(0px);
+
+}
+
+50%{
+
+transform:
+translateY(-35px)
+translateX(30px);
+
+}
+
+100%{
+
+transform:
+translateY(0px)
+translateX(0px);
+
+}
+
+}
+
+
+/*==========================
+Main Container
+==========================*/
+
+.container{
+
+    width:1250px;
+
+    max-width:94%;
+
+    height:720px;
+
+    display:flex;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    backdrop-filter:blur(20px);
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+    0 15px 60px rgba(0,0,0,.45),
+
+    0 0 40px rgba(0,102,255,.15);
+
+}
+
+
+/*==========================
+Left Panel
+==========================*/
+
+.left-panel{
+
+    width:50%;
+
+    padding:70px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    position:relative;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:50px;
+
+}
+
+.logo i{
+
+    font-size:42px;
+
+    color:#4da3ff;
+
+}
+
+.logo h2{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+.left-panel h1{
+
+    font-size:62px;
+
+    line-height:1.15;
+
+    font-weight:700;
+
+    margin-bottom:30px;
+
+}
+
+.left-panel p{
+
+    width:90%;
+
+    color:#b7bdd2;
+
+    font-size:18px;
+
+    line-height:1.9;
+
+}
+
+
+/*==========================
+Login Card Container
+==========================*/
+
+.login-card{
+
+    width:50%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    padding:70px;
+
+    position:relative;
+
+}
+
+
+/*==========================
+Luxury Border
+==========================*/
+
+.login-card::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+padding:1px;
+
+border-radius:30px;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.25),
+rgba(0,132,255,.35),
+rgba(123,44,255,.25)
+);
+
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+
+-webkit-mask-composite:xor;
+
+mask-composite:exclude;
+
+pointer-events:none;
+
+}
+
+
+/*==========================
+Scrollbar
+==========================*/
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#3b82f6;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#111;
+
+}
+/*==========================================
+PART 2 - LOGIN CARD
+==========================================*/
+
+.login-card h2{
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.login-card p{
+    color:#aeb8d3;
+    margin-bottom:40px;
+    font-size:16px;
+}
+
+
+/*==========================
+FORM
+==========================*/
+
+form{
+    width:100%;
+}
+
+
+/*==========================
+INPUT BOX
+==========================*/
+
+.input-box{
+
+    width:100%;
+
+    height:60px;
+
+    margin-bottom:25px;
+
+    position:relative;
+
+}
+
+.input-box input{
+
+    width:100%;
+    height:100%;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    outline:none;
+
+    border-radius:16px;
+
+    color:#fff;
+
+    font-size:16px;
+
+    padding-left:55px;
+
+    padding-right:55px;
+
+    transition:.35s;
+}
+
+.input-box input::placeholder{
+
+    color:#94a3b8;
+
+}
+
+.input-box input:focus{
+
+    border-color:#3b82f6;
+
+    background:rgba(59,130,246,.08);
+
+    box-shadow:
+    0 0 20px rgba(59,130,246,.25);
+
+}
+
+
+/*==========================
+ICONS
+==========================*/
+
+.input-box i{
+
+    position:absolute;
+
+    left:20px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#60a5fa;
+
+    font-size:18px;
+
+}
+
+.toggle-password{
+
+    position:absolute;
+
+    right:20px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    cursor:pointer;
+
+    color:#94a3b8;
+
+    transition:.3s;
+
+}
+
+.toggle-password:hover{
+
+    color:#fff;
+
+}
+
+
+/*==========================
+OPTIONS
+==========================*/
+
+.options{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+    font-size:14px;
+
+}
+
+.options label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#cbd5e1;
+
+}
+
+.options input{
+
+    accent-color:#3b82f6;
+
+}
+
+.options a{
+
+    text-decoration:none;
+
+    color:#60a5fa;
+
+}
+
+.options a:hover{
+
+    color:#fff;
+
+}
+
+
+/*==========================
+LOGIN BUTTON
+==========================*/
+
+.login-btn{
+
+    width:100%;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#fff;
+
+    background:
+    linear-gradient(135deg,#2563eb,#7c3aed);
+
+    transition:.35s;
+
+    box-shadow:
+
+    0 10px 30px rgba(37,99,235,.35);
+
+}
+
+.login-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+
+    0 18px 35px rgba(37,99,235,.45);
+
+}
+
+
+/*==========================
+DIVIDER
+==========================*/
+
+.divider{
+
+    margin:35px 0;
+
+    text-align:center;
+
+    position:relative;
+
+}
+
+.divider::before{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+top:50%;
+
+width:42%;
+
+height:1px;
+
+background:#2d3748;
+
+}
+
+.divider::after{
+
+content:"";
+
+position:absolute;
+
+right:0;
+
+top:50%;
+
+width:42%;
+
+height:1px;
+
+background:#2d3748;
+
+}
+
+.divider span{
+
+padding:0 15px;
+
+color:#94a3b8;
+
+font-size:14px;
+
+}
+
+
+/*==========================
+SOCIAL BUTTONS
+==========================*/
+
+.google-btn,
+.github-btn{
+
+width:100%;
+
+height:58px;
+
+border:none;
+
+border-radius:16px;
+
+margin-bottom:18px;
+
+cursor:pointer;
+
+font-size:16px;
+
+font-weight:500;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:12px;
+
+transition:.35s;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+color:#fff;
+
+}
+
+.google-btn:hover{
+
+background:#ffffff;
+
+color:#111827;
+
+transform:translateY(-3px);
+
+}
+
+.github-btn:hover{
+
+background:#171515;
+
+transform:translateY(-3px);
+
+}
+
+
+/*==========================
+REGISTER LINK
+==========================*/
+
+.register-link{
+
+margin-top:25px;
+
+text-align:center;
+
+font-size:15px;
+
+color:#94a3b8;
+
+}
+
+.register-link a{
+
+text-decoration:none;
+
+margin-left:5px;
+
+font-weight:600;
+
+color:#3b82f6;
+
+}
+
+.register-link a:hover{
+
+color:#60a5fa;
+
+}
+/*==========================================
+PART 3 - RESPONSIVE & ANIMATIONS
+==========================================*/
+
+
+/* Floating Card Animation */
+
+.login-card{
+
+    animation:cardFloat 6s ease-in-out infinite;
+
+}
+
+@keyframes cardFloat{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+
+/* Left Panel Animation */
+
+.left-panel{
+
+animation:slideLeft 1.2s ease;
+
+}
+
+@keyframes slideLeft{
+
+from{
+
+opacity:0;
+
+transform:translateX(-80px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateX(0);
+
+}
+
+}
+
+
+/* Login Card Animation */
+
+.login-card{
+
+animation:slideRight 1.2s ease;
+
+}
+
+@keyframes slideRight{
+
+from{
+
+opacity:0;
+
+transform:translateX(80px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateX(0);
+
+}
+
+}
+
+
+/* Logo Hover */
+
+.logo{
+
+transition:.35s;
+
+}
+
+.logo:hover{
+
+transform:scale(1.04);
+
+}
+
+
+/* Heading Animation */
+
+.left-panel h1{
+
+animation:titleGlow 3s infinite alternate;
+
+}
+
+@keyframes titleGlow{
+
+from{
+
+text-shadow:
+
+0 0 10px rgba(59,130,246,.15);
+
+}
+
+to{
+
+text-shadow:
+
+0 0 35px rgba(59,130,246,.5);
+
+}
+
+}
+
+
+/* Button Active */
+
+.login-btn:active,
+.google-btn:active,
+.github-btn:active{
+
+transform:scale(.98);
+
+}
+
+
+/* Input Hover */
+
+.input-box input:hover{
+
+border-color:#4f8cff;
+
+}
+
+
+/* Register Link */
+
+.register-link a{
+
+position:relative;
+
+}
+
+.register-link a::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+bottom:-4px;
+
+width:0;
+
+height:2px;
+
+background:#3b82f6;
+
+transition:.35s;
+
+}
+
+.register-link a:hover::after{
+
+width:100%;
+
+}
+
+
+/* Forgot Password */
+
+.options a{
+
+transition:.3s;
+
+}
+
+.options a:hover{
+
+text-shadow:
+
+0 0 12px rgba(96,165,250,.6);
+
+}
+
+
+/* Social Icons */
+
+.google-btn i,
+.github-btn i{
+
+font-size:20px;
+
+}
+
+
+/* Hero Paragraph */
+
+.left-panel p{
+
+animation:fadeIn 2s ease;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+}
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+
+/* Card Hover */
+
+.login-card:hover{
+
+box-shadow:
+
+0 0 40px rgba(59,130,246,.25),
+
+0 0 90px rgba(123,44,255,.12);
+
+transition:.4s;
+
+}
+
+
+/* Glass Effect */
+
+.login-card{
+
+background:
+
+rgba(255,255,255,.04);
+
+backdrop-filter:blur(18px);
+
+}
+
+
+/* Responsive */
+
+@media(max-width:1100px){
+
+.container{
+
+width:95%;
+
+height:auto;
+
+flex-direction:column;
+
+}
+
+.left-panel{
+
+width:100%;
+
+padding:60px 40px;
+
+text-align:center;
+
+align-items:center;
+
+}
+
+.left-panel p{
+
+width:100%;
+
+}
+
+.login-card{
+
+width:100%;
+
+padding:50px 35px;
+
+}
+
+}
+
+
+@media(max-width:768px){
+
+body{
+
+overflow:auto;
+
+}
+
+.left-panel{
+
+display:none;
+
+}
+
+.login-card{
+
+width:100%;
+
+padding:40px 30px;
+
+border-radius:25px;
+
+}
+
+.login-card h2{
+
+font-size:34px;
+
+}
+
+.login-btn,
+.google-btn,
+.github-btn{
+
+height:55px;
+
+font-size:15px;
+
+}
+
+.input-box{
+
+height:55px;
+
+}
+
+}
+
+
+@media(max-width:500px){
+
+.container{
+
+width:94%;
+
+margin:25px auto;
+
+}
+
+.login-card{
+
+padding:30px 22px;
+
+}
+
+.login-card h2{
+
+font-size:30px;
+
+}
+
+.options{
+
+flex-direction:column;
+
+gap:15px;
+
+align-items:flex-start;
+
+}
+
+.divider::before,
+.divider::after{
+
+width:34%;
+
+}
+
+}
+
+
+/* Scroll Fix */
+
+body::-webkit-scrollbar{
+
+display:none;
+
+}
